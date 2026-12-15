@@ -3,9 +3,6 @@ title: alexa canaan
 url: https://alexacanaan23.github.io
 baseurl: /me
 
-# each post lives at /me/posts/<file-name-without-date>/
-permalink: /posts/:title/
-
 markdown: kramdown
 excerpt_separator: "<!--more-->"
 
@@ -28,4 +25,7 @@ defaults:
       type: posts
     values:
       layout: post
+      # each post lives at /me/posts/<file-name-without-date>/
+      # (set here, not site-wide: a site-wide permalink also moves portfolio.html to /portfolio/)
+      permalink: /posts/:title/
       published: false               # ◀ each post's own page
