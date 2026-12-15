@@ -1,3 +1,6 @@
+---
+# front matter: lets Jekyll fill in the posts pile below
+---
 <!DOCTYPE html>
 <html lang="en">
 <!--alexa canaan, 2026-->
@@ -8,130 +11,14 @@
     <meta name="author" content="Alexa Canaan">
     <title>alexa reese canaan — portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
     <style>
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-      :root {
-        --font: Avenir, 'Avenir Next', Helvetica, Arial, sans-serif;
-        --grid-line: rgba(0, 170, 255, 0.85);   /* neon blue */
-        --grid-size: 64px;
-      }
-
-      html { font-size: 16px; }
-
-      /* highlighter: an uneven yellow stroke that sweeps in on hover */
-      nav a, .hl {
-        background-image: linear-gradient(
-          100deg,
-          rgba(240, 255, 30, 0) 0.5%,
-          rgba(240, 255, 30, 0.85) 2.5%,
-          rgba(240, 255, 30, 0.6) 8%,
-          rgba(240, 255, 30, 0.75) 50%,
-          rgba(240, 255, 30, 0.55) 92%,
-          rgba(240, 255, 30, 0.85) 97%,
-          rgba(240, 255, 30, 0) 99.5%
-        );
-        background-repeat: no-repeat;
-        background-size: 0% 78%;
-        background-position: 0 85%;
-        border-radius: 0.9em 0.3em 1em 0.25em;
-        padding: 0 0.2em;
-        margin: 0 -0.2em;
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
-        transition: background-size 0.4s cubic-bezier(0.3, 0.7, 0.4, 1);
-      }
-      nav a:hover, nav a:focus-visible,
+      /* the highlighter sweeps in on cards and buttons too (base styles live in css/site.css) */
       .card:hover .hl, .card:focus-visible .hl,
       .filter-btn:hover .hl, .filter-btn:focus-visible .hl, .filter-btn.active .hl,
       .pile-label:hover .hl, .pile-label:focus-visible .hl {
         background-size: 100% 78%;
       }
-      @media (prefers-reduced-motion: reduce) {
-        nav a, .hl { transition: none !important; }
-      }
-
-      /* minimal paper: a sparse bright grid that fades out toward the edges */
-      body {
-        font-family: var(--font);
-        font-weight: 300;
-        min-height: 100vh;
-        background-color: #fcfcfc;
-        color: #1a1a1a;
-      }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background-image:
-          linear-gradient(var(--grid-line) 1px, transparent 1px),
-          linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-        background-size: var(--grid-size) var(--grid-size);
-        background-position: center top;
-        -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 20%, transparent 100%);
-                mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 20%, transparent 100%);
-      }
-
-      /* ── NAV ── */
-      nav {
-        position: fixed;
-        top: 0; left: 0; right: 0;
-        z-index: 100;
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        padding: 1.6rem 2.8rem;
-      }
-      nav .wordmark {
-        font-family: var(--font);
-        font-style: italic;
-        font-weight: 700;
-        font-size: 1.1rem;
-        text-decoration: none;
-        color: #1a1a1a;
-        /* a handwritten note taped to the page; solid so scrolling content never shows through */
-        position: relative;
-        font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
-        font-style: normal;
-        font-weight: 600;
-        font-size: 1.6rem;
-        line-height: 1;
-        background-color: #ffffff;
-        border: 1.5px solid #1a1a1a;
-        border-radius: 255px 12px 225px 10px / 12px 225px 10px 255px; /* wobbly, hand-drawn edges */
-        padding: 0.3em 0.7em 0.35em;
-        margin: 0;
-        rotate: -2.5deg;
-        box-shadow: 2px 8px 14px -8px rgba(0,0,0,0.35);
-      }
-      /* strip of tape holding the note up */
-      nav .wordmark::before {
-        content: "";
-        position: absolute;
-        top: -0.35em;
-        left: 50%;
-        width: 2.4em;
-        height: 0.6em;
-        translate: -50% 0;
-        rotate: 4deg;
-        background: rgba(235, 225, 195, 0.75);
-        border-left: 1px dashed rgba(0,0,0,0.08);
-        border-right: 1px dashed rgba(0,0,0,0.08);
-      }
-      nav .links a {
-        font-size: 0.72rem;
-        letter-spacing: 0.08em;
-        text-transform: lowercase;
-        text-decoration: none;
-        color: #1a1a1a;
-        margin-left: 1.6rem;
-        opacity: 0.6;
-        transition: opacity 0.2s, background-size 0.4s cubic-bezier(0.3, 0.7, 0.4, 1);
-      }
-      nav .links a:hover { opacity: 1; }
-      nav .links a.active { opacity: 1; }
 
       /* ── HERO ── */
       .hero {
@@ -198,7 +85,7 @@
 
       /* ── PILES: every card in a category shares one grid cell ── */
       .grid.piled {
-        grid-template-columns: repeat(3, minmax(0, 320px));
+        grid-template-columns: repeat(4, minmax(0, 300px));
         justify-content: space-evenly;
         gap: 0 2rem;
         padding-top: 1rem;
@@ -247,13 +134,23 @@
       /* where each pile sits: side by side on wide screens… */
       [data-category="software"], [data-pile="software"] { --pile-col: 1; --pile-row: 1; --label-row: 2; }
       [data-category="design"],   [data-pile="design"]   { --pile-col: 2; --pile-row: 1; --label-row: 2; }
-      [data-category="writing"],  [data-pile="writing"]  { --pile-col: 3; --pile-row: 1; --label-row: 2; }
+      [data-category="research"], [data-pile="research"] { --pile-col: 3; --pile-row: 1; --label-row: 2; }
+      [data-category="posts"],    [data-pile="posts"]    { --pile-col: 4; --pile-row: 1; --label-row: 2; }
+      /* while posts are switched off (show_posts in _config.yml), three piles fill the row */
+      .grid.piled.no-posts { grid-template-columns: repeat(3, minmax(0, 320px)); }
+      /* …two by two on mid-size screens (four piles only; three still fit in a row)… */
+      @media (min-width: 761px) and (max-width: 1180px) {
+        .grid.piled:not(.no-posts) { grid-template-columns: repeat(2, minmax(0, 320px)); }
+        .grid:not(.no-posts) > [data-category="research"], .grid:not(.no-posts) > [data-pile="research"] { --pile-col: 1; --pile-row: 3; --label-row: 4; }
+        .grid:not(.no-posts) > [data-category="posts"],    .grid:not(.no-posts) > [data-pile="posts"]    { --pile-col: 2; --pile-row: 3; --label-row: 4; }
+      }
       /* …and one above the other on phones */
       @media (max-width: 760px) {
-        .grid.piled { grid-template-columns: minmax(0, 340px); justify-content: center; }
+        .grid.piled, .grid.piled.no-posts { grid-template-columns: minmax(0, 340px); justify-content: center; }
         [data-category="software"], [data-pile="software"] { --pile-col: 1; --pile-row: 1; --label-row: 2; }
         [data-category="design"],   [data-pile="design"]   { --pile-col: 1; --pile-row: 3; --label-row: 4; }
-        [data-category="writing"],  [data-pile="writing"]  { --pile-col: 1; --pile-row: 5; --label-row: 6; }
+        [data-category="research"], [data-pile="research"] { --pile-col: 1; --pile-row: 5; --label-row: 6; }
+        [data-category="posts"],    [data-pile="posts"]    { --pile-col: 1; --pile-row: 7; --label-row: 8; }
       }
 
       /* ── CARD: two stacked post-it notes ── */
@@ -303,7 +200,8 @@
       /* category colors, shared by the cards and the filter buttons */
       [data-category="software"], [data-filter="software"], [data-pile="software"] { --accent: #1d4ed8; } /* blue */
       [data-category="design"],   [data-filter="design"],   [data-pile="design"]   { --accent: #5b6170; } /* slate grey */
-      [data-category="writing"],  [data-filter="writing"],  [data-pile="writing"]  { --accent: #0f7a3a; } /* green */
+      [data-category="research"], [data-filter="research"], [data-pile="research"] { --accent: #0f7a3a; } /* green */
+      [data-category="posts"],    [data-filter="posts"],    [data-pile="posts"]    { --accent: #7c2d92; } /* plum */
       .card, .card h3 { color: var(--accent); }
 
       /* vary the tilts so the stacks look hand-placed */
@@ -385,6 +283,9 @@
       <div class="links">
         <a href="index.html">home</a>
         <a href="portfolio.html" class="active">portfolio</a>
+        {%- if site.show_posts %}
+        <a href="posts/">posts</a>
+        {%- endif %}
         <a href="mailto:alexareese2398@gmail.com">email</a>
       </div>
     </nav>
@@ -400,17 +301,23 @@
       <button class="filter-btn" data-filter="all"><span class="hl">all</span></button>
       <button class="filter-btn" data-filter="software"><span class="hl">software</span></button>
       <button class="filter-btn" data-filter="design"><span class="hl">design</span></button>
-      <button class="filter-btn" data-filter="writing"><span class="hl">writing / research</span></button>
+      <button class="filter-btn" data-filter="research"><span class="hl">research</span></button>
+      {%- if site.show_posts %}
+      <button class="filter-btn" data-filter="posts"><span class="hl">posts</span></button>
+      {%- endif %}
     </div>
 
     <div class="divider"></div>
 
-    <div class="grid piled" id="grid">
+    <div class="grid piled{% unless site.show_posts %} no-posts{% endunless %}" id="grid">
 
       <!-- ── PILE LABELS (only shown while the notes are stacked) ── -->
       <button class="pile-label" type="button" data-pile="software"><span class="hl">software</span><small></small></button>
       <button class="pile-label" type="button" data-pile="design"><span class="hl">design</span><small></small></button>
-      <button class="pile-label" type="button" data-pile="writing"><span class="hl">writing / research</span><small></small></button>
+      <button class="pile-label" type="button" data-pile="research"><span class="hl">research</span><small></small></button>
+      {%- if site.show_posts %}
+      <button class="pile-label" type="button" data-pile="posts"><span class="hl">posts</span><small></small></button>
+      {%- endif %}
 
       <!-- ── SOFTWARE ── -->
       <a class="card" href="#" data-category="software" style="animation-delay:0.05s">
@@ -478,9 +385,9 @@
         </div>
       </a>
 
-      <!-- ── WRITING / RESEARCH ── -->
-      <a class="card" href="https://www.science.org/doi/10.1126/science.ado9254" data-category="writing" style="animation-delay:0.2s">
-        <span class="card-tag">writing / research</span>
+      <!-- ── RESEARCH ── -->
+      <a class="card" href="https://www.science.org/doi/10.1126/science.ado9254" data-category="research" style="animation-delay:0.2s">
+        <span class="card-tag">research</span>
         <h3><span class="hl">Can federal grid reforms solve the interconnection problem?</span></h3>
         <p>Science</p>
         <div class="card-footer">
@@ -489,8 +396,8 @@
         </div>
       </a>
 
-      <a class="card" href="https://ceepr.mit.edu/workingpaper/research-commentary-ferc-order-2023-will-it-unplug-the-bottleneck/#:~:text=December%202023&text=In%20this%20commentary%2C%20we%20discuss,the%20number%20of%20speculative%20projects." data-category="writing" style="animation-delay:0.25s">
-        <span class="card-tag">writing / research</span>
+      <a class="card" href="https://ceepr.mit.edu/workingpaper/research-commentary-ferc-order-2023-will-it-unplug-the-bottleneck/#:~:text=December%202023&text=In%20this%20commentary%2C%20we%20discuss,the%20number%20of%20speculative%20projects." data-category="research" style="animation-delay:0.25s">
+        <span class="card-tag">research</span>
         <h3><span class="hl">Research Commentary: FERC Order 2023: Will it Unplug the Bottleneck?</span></h3>
         <p>MIT Center for Energy and Environmental Policy Research</p>
         <div class="card-footer">
@@ -499,8 +406,8 @@
         </div>
       </a>
 
-      <a class="card" href="https://hdl.handle.net/1721.1/151807" data-category="writing" style="animation-delay:0.3s">
-        <span class="card-tag">writing / research</span>
+      <a class="card" href="https://hdl.handle.net/1721.1/151807" data-category="research" style="animation-delay:0.3s">
+        <span class="card-tag">research</span>
         <h3><span class="hl">Benchmarking Residential Electricity Consumption: A Utility’s Machine Learning Approach to Smart Metering Data and the European Energy Crisis</span></h3>
         <p>MIT</p>
         <div class="card-footer">
@@ -509,8 +416,8 @@
         </div>
       </a>
 
-      <a class="card" href="https://medium.com/@alexacanaan/stance-detection-and-topic-modeling-of-political-leaders-public-communication-on-climate-change-65971ce7b8e6" data-category="writing" style="animation-delay:0.25s">
-        <span class="card-tag">writing / research</span>
+      <a class="card" href="https://medium.com/@alexacanaan/stance-detection-and-topic-modeling-of-political-leaders-public-communication-on-climate-change-65971ce7b8e6" data-category="research" style="animation-delay:0.25s">
+        <span class="card-tag">research</span>
         <h3><span class="hl">Stance Detection and Topic Modeling of Political Leaders’ Public Communication on Climate Change</span></h3>
         <p>Medium</p>
         <div class="card-footer">
@@ -519,8 +426,8 @@
         </div>
       </a>
       
-      <a class="card" href="https://computing.mit.edu/wp-content/uploads/2023/06/A-New-Way-Forward_-The-Internet-Data-Economy.pdf" data-category="writing" style="animation-delay:0.25s">
-        <span class="card-tag">writing / research</span>
+      <a class="card" href="https://computing.mit.edu/wp-content/uploads/2023/06/A-New-Way-Forward_-The-Internet-Data-Economy.pdf" data-category="research" style="animation-delay:0.25s">
+        <span class="card-tag">research</span>
         <h3><span class="hl">A New Way Forward: The Internet & Data Economy</span></h3>
         <p>MIT's Social and Ethical Responsibilities of Computing - Envisioning the Future of Computing Prize Honorable Mention</p>
         <div class="card-footer">
@@ -529,8 +436,8 @@
         </div>
       </a>
 
-      <a class="card" href="https://migrantprotection.iom.int/en/resources/report/2018-return-and-reintegration-key-highlights" data-category="writing" style="animation-delay:0.3s">
-        <span class="card-tag">writing / research</span>
+      <a class="card" href="https://migrantprotection.iom.int/en/resources/report/2018-return-and-reintegration-key-highlights" data-category="research" style="animation-delay:0.3s">
+        <span class="card-tag">research</span>
         <h3><span class="hl">2018 Return and Reintegration Key Highlights</span></h3>
         <p>The International Organization for Migration Assisted Voluntary Return and Reintegration Programme.</p>
         <div class="card-footer">
@@ -538,6 +445,30 @@
           <span class="card-arrow">→</span>
         </div>
       </a>
+
+      <!-- ── POSTS: one card per file in _posts/, newest first (built by Jekyll) ── -->
+      {%- if site.show_posts %}
+      {%- for post in site.posts %}
+      <a class="card" href="{{ post.url | relative_url }}" data-category="posts">
+        <span class="card-tag">{{ post.kind | default: "post" }}</span>
+        <h3><span class="hl">{{ post.title }}</span></h3>
+        <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}</p>
+        <div class="card-footer">
+          <span class="card-year">{{ post.date | date: "%B %Y" }}</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </a>
+      {%- else %}
+      <div class="card" data-category="posts">
+        <span class="card-tag">posts</span>
+        <h3><span class="hl">first post coming soon</span></h3>
+        <p>thoughts, prototypes, and the story behind designs.</p>
+        <div class="card-footer">
+          <span class="card-year">soon</span>
+        </div>
+      </div>
+      {%- endfor %}
+      {%- endif %}
 
     </div>
 
@@ -634,6 +565,10 @@
           setMode(card.dataset.category);
         }
       });
+
+      // portfolio.html#posts (or #research, #design…) opens with that pile spread out
+      const startMode = decodeURIComponent(location.hash.slice(1));
+      if (btns.some(b => b.dataset.filter === startMode)) setMode(startMode);
 
       // notes drop onto their piles when the page loads
       if (!reduceMotion) {
