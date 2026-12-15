@@ -12,13 +12,21 @@ html {
   }
 }
 
-body {	
-    font-family: 'Chivo', sans-serif;
+:root {
+    --font: Avenir, 'Avenir Next', Helvetica, Arial, sans-serif;
+    --grid-line: rgba(120, 180, 225, 0.45);
+    --grid-size: 22px;
+}
+
+/* scratch pad: white paper with a light blue grid */
+body {
+    font-family: var(--font);
     font-weight: 300;
-    background: radial-gradient(50% 75.51% at 50% 70%, #FFD3C7 2%, rgba(255, 211, 200, 0.04) 100%),
-    radial-gradient(90% 60% at 94% 96%, #C8EAFF 0%, rgba(230, 245, 255, 0) 70%),
-    radial-gradient(44% 80% at 4% 94%, rgba(107, 110, 154, 0.8) 0%, rgba(225, 225, 234, 0) 100%), #fffff3 !important;
-    background-attachment: fixed !important;
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
 }
 
 #note {
@@ -26,9 +34,39 @@ body {
 }
 
 a {
-    font-size: medium; 
+    font-size: medium;
 	text-decoration:none;
 	color: black;
+}
+
+/* highlighter: an uneven yellow stroke that sweeps in on hover */
+a {
+    background-image: linear-gradient(
+        100deg,
+        rgba(255, 237, 0, 0) 0.5%,
+        rgba(255, 237, 0, 0.85) 2.5%,
+        rgba(255, 237, 0, 0.6) 8%,
+        rgba(255, 237, 0, 0.75) 50%,
+        rgba(255, 237, 0, 0.55) 92%,
+        rgba(255, 237, 0, 0.85) 97%,
+        rgba(255, 237, 0, 0) 99.5%
+    );
+    background-repeat: no-repeat;
+    background-size: 0% 78%;
+    background-position: 0 85%;
+    border-radius: 0.9em 0.3em 1em 0.25em;
+    padding: 0 0.2em;
+    margin: 0 -0.2em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-size 0.4s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+a:hover,
+a:focus-visible {
+    background-size: 100% 78%;
+}
+@media (prefers-reduced-motion: reduce) {
+    a { transition: none; }
 }
 
 .center {
@@ -43,7 +81,7 @@ a {
 }
 
 h1, h2, h3, h4, h5, h6 {
- font-family: 'Playfair Display', serif;
+ font-family: var(--font);
  font-weight: 700;
  font-style: italic;
  margin: 0px;

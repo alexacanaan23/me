@@ -7,22 +7,60 @@
     <meta name="description" content="Portfolio of Alexa Canaan — Responsible AI expert, designer, writer, researcher.">
     <meta name="author" content="Alexa Canaan">
     <title>alexa reese canaan — portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+      :root {
+        --font: Avenir, 'Avenir Next', Helvetica, Arial, sans-serif;
+        --grid-line: rgba(120, 180, 225, 0.45);
+        --grid-size: 22px;
+      }
+
       html { font-size: 16px; }
 
+      /* highlighter: an uneven yellow stroke that sweeps in on hover */
+      nav a, .hl {
+        background-image: linear-gradient(
+          100deg,
+          rgba(255, 237, 0, 0) 0.5%,
+          rgba(255, 237, 0, 0.85) 2.5%,
+          rgba(255, 237, 0, 0.6) 8%,
+          rgba(255, 237, 0, 0.75) 50%,
+          rgba(255, 237, 0, 0.55) 92%,
+          rgba(255, 237, 0, 0.85) 97%,
+          rgba(255, 237, 0, 0) 99.5%
+        );
+        background-repeat: no-repeat;
+        background-size: 0% 78%;
+        background-position: 0 85%;
+        border-radius: 0.9em 0.3em 1em 0.25em;
+        padding: 0 0.2em;
+        margin: 0 -0.2em;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+        transition: background-size 0.4s cubic-bezier(0.3, 0.7, 0.4, 1);
+      }
+      nav a:hover, nav a:focus-visible,
+      .card:hover .hl, .card:focus-visible .hl,
+      .filter-btn:hover .hl, .filter-btn:focus-visible .hl, .filter-btn.active .hl,
+      .pile-label:hover .hl, .pile-label:focus-visible .hl {
+        background-size: 100% 78%;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        nav a, .hl { transition: none !important; }
+      }
+
+      /* scratch pad: white paper with a light blue grid */
       body {
-        font-family: 'Montserrat', sans-serif;
+        font-family: var(--font);
         font-weight: 300;
         min-height: 100vh;
-        background:
-          radial-gradient(50% 75.51% at 50% 70%, #FFD3C7 2%, rgba(255, 211, 200, 0.04) 100%),
-          radial-gradient(90% 60% at 94% 96%, #C8EAFF 0%, rgba(230, 245, 255, 0) 70%),
-          radial-gradient(44% 80% at 4% 94%, rgba(107, 110, 154, 0.8) 0%, rgba(225, 225, 234, 0) 100%),
-          #fffff3;
-        background-attachment: fixed;
+        background-color: #ffffff;
+        background-image:
+          linear-gradient(var(--grid-line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+        background-size: var(--grid-size) var(--grid-size);
         color: #1a1a1a;
       }
 
@@ -37,12 +75,40 @@
         padding: 1.6rem 2.8rem;
       }
       nav .wordmark {
-        font-family: 'Playfair Display', serif;
+        font-family: var(--font);
         font-style: italic;
         font-weight: 700;
         font-size: 1.1rem;
         text-decoration: none;
         color: #1a1a1a;
+        /* a handwritten note taped to the page; solid so scrolling content never shows through */
+        position: relative;
+        font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 1.6rem;
+        line-height: 1;
+        background-color: #ffffff;
+        border: 1.5px solid #1a1a1a;
+        border-radius: 255px 12px 225px 10px / 12px 225px 10px 255px; /* wobbly, hand-drawn edges */
+        padding: 0.3em 0.7em 0.35em;
+        margin: 0;
+        rotate: -2.5deg;
+        box-shadow: 2px 8px 14px -8px rgba(0,0,0,0.35);
+      }
+      /* strip of tape holding the note up */
+      nav .wordmark::before {
+        content: "";
+        position: absolute;
+        top: -0.35em;
+        left: 50%;
+        width: 2.4em;
+        height: 0.6em;
+        translate: -50% 0;
+        rotate: 4deg;
+        background: rgba(235, 225, 195, 0.75);
+        border-left: 1px dashed rgba(0,0,0,0.08);
+        border-right: 1px dashed rgba(0,0,0,0.08);
       }
       nav .links a {
         font-size: 0.72rem;
@@ -52,7 +118,7 @@
         color: #1a1a1a;
         margin-left: 1.6rem;
         opacity: 0.6;
-        transition: opacity 0.2s;
+        transition: opacity 0.2s, background-size 0.4s cubic-bezier(0.3, 0.7, 0.4, 1);
       }
       nav .links a:hover { opacity: 1; }
       nav .links a.active { opacity: 1; }
@@ -70,7 +136,7 @@
         margin-bottom: 1rem;
       }
       .hero h1 {
-        font-family: 'Playfair Display', serif;
+        font-family: var(--font);
         font-style: italic;
         font-weight: 700;
         font-size: clamp(2.2rem, 5vw, 3.4rem);
@@ -93,22 +159,22 @@
         margin-bottom: 2.8rem;
       }
       .filter-btn {
-        font-family: 'Montserrat', sans-serif;
+        font-family: var(--font);
         font-weight: 300;
         font-size: 0.7rem;
         letter-spacing: 0.08em;
         text-transform: lowercase;
-        border: 1px solid rgba(0,0,0,0.18);
+        --accent: #1a1a1a;
+        border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
         background: transparent;
         padding: 0.38rem 0.9rem;
         border-radius: 20px;
         cursor: pointer;
         transition: all 0.2s;
-        color: #1a1a1a;
+        color: var(--accent);
       }
       .filter-btn:hover, .filter-btn.active {
-        background: rgba(0,0,0,0.06);
-        border-color: rgba(0,0,0,0.35);
+        border-color: var(--accent);
       }
 
       /* ── GRID ── */
@@ -116,35 +182,130 @@
         padding: 0 2.8rem 5rem;
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 1.6rem;
+        gap: 2.4rem 2.2rem;
+        position: relative;       /* card offsets are measured against the grid */
       }
 
-      /* ── CARD ── */
+      /* ── PILES: every card in a category shares one grid cell ── */
+      .grid.piled {
+        grid-template-columns: repeat(3, minmax(0, 320px));
+        justify-content: space-evenly;
+        gap: 0 2rem;
+        padding-top: 1rem;
+      }
+      .grid.piled .card {
+        grid-column: var(--pile-col);
+        grid-row: var(--pile-row);
+        align-self: start;
+        z-index: var(--z);
+        translate: var(--pile-x) var(--pile-y);
+        rotate: var(--pile-rot);
+        cursor: pointer;
+      }
+      .grid.piled .card:hover {
+        translate: var(--pile-x) calc(var(--pile-y) - 8px);
+      }
+      /* while cards fly between layouts, their tilt eases at the same pace */
+      .grid.animating .card {
+        transition-duration: 0.65s;
+        transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .pile-label { display: none; }
+      .grid.piled .pile-label {
+        display: block;
+        grid-column: var(--pile-col);
+        grid-row: var(--label-row);
+        justify-self: center;
+        margin: 1.6rem 0 2rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: var(--font);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-align: center;
+        color: var(--accent);
+      }
+      .pile-label small {
+        display: block;
+        margin-top: 0.3rem;
+        font-size: 0.62rem;
+        opacity: 0.6;
+      }
+
+      /* where each pile sits: side by side on wide screens… */
+      [data-category="software"], [data-pile="software"] { --pile-col: 1; --pile-row: 1; --label-row: 2; }
+      [data-category="design"],   [data-pile="design"]   { --pile-col: 2; --pile-row: 1; --label-row: 2; }
+      [data-category="writing"],  [data-pile="writing"]  { --pile-col: 3; --pile-row: 1; --label-row: 2; }
+      /* …and one above the other on phones */
+      @media (max-width: 760px) {
+        .grid.piled { grid-template-columns: minmax(0, 340px); justify-content: center; }
+        [data-category="software"], [data-pile="software"] { --pile-col: 1; --pile-row: 1; --label-row: 2; }
+        [data-category="design"],   [data-pile="design"]   { --pile-col: 1; --pile-row: 3; --label-row: 4; }
+        [data-category="writing"],  [data-pile="writing"]  { --pile-col: 1; --pile-row: 5; --label-row: 6; }
+      }
+
+      /* ── CARD: two stacked post-it notes ── */
       .card {
-        background: rgba(255,255,251,0.55);
-        border: 1px solid rgba(0,0,0,0.08);
-        border-radius: 4px;
+        --note: #ffffff;          /* top note: white */
+        --note-under: #ececec;    /* note underneath: light grey so the stack reads */
+        --accent: #1f2f5c;        /* title + outline color (set per category below) */
+        --tilt: -1deg;            /* top note tilt */
+        --under-tilt: 3deg;       /* bottom note tilt */
+        position: relative;
+        isolation: isolate;       /* keeps both note layers behind the text */
         padding: 1.8rem;
         display: flex;
         flex-direction: column;
         gap: 0.7rem;
-        backdrop-filter: blur(8px);
-        transition: transform 0.25s, box-shadow 0.25s, opacity 0.3s;
-        animation: fadeUp 0.5s ease both;
+        rotate: var(--tilt);
+        transition: translate 0.25s, rotate 0.25s, opacity 0.3s;
         text-decoration: none;
         color: inherit;
       }
+      /* bottom note: offset down and to the right */
+      .card::before,
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 2px 2px 3px 14px / 2px 2px 3px 6px;
+        border: 1.5px solid var(--accent);
+      }
+      .card::before {
+        z-index: -2;
+        background: var(--note-under);
+        transform: translate(10px, 10px) rotate(var(--under-tilt));
+        box-shadow: 0 6px 12px -6px rgba(0,0,0,0.22);
+      }
+      /* top note, with a slightly darker sticky strip along the top */
+      .card::after {
+        z-index: -1;
+        background:
+          linear-gradient(to bottom, rgba(0,0,0,0.05), rgba(0,0,0,0) 14%),
+          var(--note);
+        box-shadow:
+          0 1px 1px rgba(0,0,0,0.06),
+          0 10px 16px -8px rgba(0,0,0,0.25);
+      }
+
+      /* category colors, shared by the cards and the filter buttons */
+      [data-category="software"], [data-filter="software"], [data-pile="software"] { --accent: #1d4ed8; } /* blue */
+      [data-category="design"],   [data-filter="design"],   [data-pile="design"]   { --accent: #5b6170; } /* slate grey */
+      [data-category="writing"],  [data-filter="writing"],  [data-pile="writing"]  { --accent: #0f7a3a; } /* green */
+      .card, .card h3 { color: var(--accent); }
+
+      /* vary the tilts so the stacks look hand-placed */
+      .card:nth-of-type(3n+2) { --tilt: 0.8deg;  --under-tilt: -2.5deg; }
+      .card:nth-of-type(3n)   { --tilt: -0.4deg; --under-tilt: 4deg; }
+
       .card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 36px rgba(0,0,0,0.07);
+        translate: 0 -4px;
+        rotate: 0deg;
       }
       .card.hidden {
         display: none;
-      }
-
-      @keyframes fadeUp {
-        from { opacity: 0; transform: translateY(16px); }
-        to   { opacity: 1; transform: translateY(0); }
       }
 
       .card-tag {
@@ -154,7 +315,7 @@
         opacity: 0.4;
       }
       .card h3 {
-        font-family: 'Playfair Display', serif;
+        font-family: var(--font);
         font-style: italic;
         font-weight: 700;
         font-size: 1.08rem;
@@ -225,20 +386,26 @@
     </section>
 
     <div class="filter-row">
-      <button class="filter-btn active" data-filter="all">all</button>
-      <button class="filter-btn" data-filter="software">software</button>
-      <button class="filter-btn" data-filter="design">design</button>
-      <button class="filter-btn" data-filter="writing">writing / research</button>
+      <button class="filter-btn active" data-filter="pile"><span class="hl">piles</span></button>
+      <button class="filter-btn" data-filter="all"><span class="hl">all</span></button>
+      <button class="filter-btn" data-filter="software"><span class="hl">software</span></button>
+      <button class="filter-btn" data-filter="design"><span class="hl">design</span></button>
+      <button class="filter-btn" data-filter="writing"><span class="hl">writing / research</span></button>
     </div>
 
     <div class="divider"></div>
 
-    <div class="grid" id="grid">
+    <div class="grid piled" id="grid">
+
+      <!-- ── PILE LABELS (only shown while the notes are stacked) ── -->
+      <button class="pile-label" type="button" data-pile="software"><span class="hl">software</span><small></small></button>
+      <button class="pile-label" type="button" data-pile="design"><span class="hl">design</span><small></small></button>
+      <button class="pile-label" type="button" data-pile="writing"><span class="hl">writing / research</span><small></small></button>
 
       <!-- ── SOFTWARE ── -->
       <a class="card" href="#" data-category="software" style="animation-delay:0.05s">
         <span class="card-tag">software</span>
-        <h3>RAI Intelligence System</h3>
+        <h3><span class="hl">RAI Intelligence System</span></h3>
         <p>A three-generation AI system built to scale responsible AI 
   workflows — evolving from Power Automate and Trello automation 
   to a fully deployed agent skill architecture on GitHub. Scaled 
@@ -252,7 +419,7 @@
       
       <a class="card" href="https://ai-registry-app.lovable.app" data-category="software" style="animation-delay:0.05s">
         <span class="card-tag">software</span>
-        <h3>AI Registry App</h3>
+        <h3><span class="hl">AI Registry App</span></h3>
         <p>AI Registry App for EU AI Act Compliance</p>
         <div class="card-footer">
           <span class="card-year">February 2026</span>
@@ -262,7 +429,7 @@
 
       <a class="card" href="https://budget-buddy-ai-180.lovable.app" data-category="software" style="animation-delay:0.1s">
         <span class="card-tag">software</span>
-        <h3>Budget Buddy</h3>
+        <h3><span class="hl">Budget Buddy</span></h3>
         <p>My take on the Monarch app.</p>
         <div class="card-footer">
           <span class="card-year">January 2026</span>
@@ -273,7 +440,7 @@
       <!-- ── DESIGN ── -->
       <a class="card" href="https://alexacanaan23.github.io/me" data-category="design" style="animation-delay:0.15s">
         <span class="card-tag">design</span>
-        <h3>Personal Website</h3>
+        <h3><span class="hl">Personal Website</span></h3>
         <p>Website for my personal career</p>
         <div class="card-footer">
           <span class="card-year">February 2026</span>
@@ -283,7 +450,7 @@
       
       <a class="card" href="https://travel-desk.lovable.app" data-category="design" style="animation-delay:0.15s">
         <span class="card-tag">design</span>
-        <h3>Travel Website</h3>
+        <h3><span class="hl">Travel Website</span></h3>
         <p>Web design for my personal travel website</p>
         <div class="card-footer">
           <span class="card-year">December 2025</span>
@@ -293,7 +460,7 @@
 
       <a class="card" href="https://www.instagram.com/snaccs_for_snaccs/" data-category="design" style="animation-delay:0.15s">
         <span class="card-tag">design</span>
-        <h3>Foodstagram</h3>
+        <h3><span class="hl">Foodstagram</span></h3>
         <p>Instagram of my favorite bites</p>
         <div class="card-footer">
           <span class="card-year">Ongoing</span>
@@ -304,7 +471,7 @@
       <!-- ── WRITING / RESEARCH ── -->
       <a class="card" href="https://www.science.org/doi/10.1126/science.ado9254" data-category="writing" style="animation-delay:0.2s">
         <span class="card-tag">writing / research</span>
-        <h3>Can federal grid reforms solve the interconnection problem?</h3>
+        <h3><span class="hl">Can federal grid reforms solve the interconnection problem?</span></h3>
         <p>Science</p>
         <div class="card-footer">
           <span class="card-year">July 2024</span>
@@ -314,7 +481,7 @@
 
       <a class="card" href="https://ceepr.mit.edu/workingpaper/research-commentary-ferc-order-2023-will-it-unplug-the-bottleneck/#:~:text=December%202023&text=In%20this%20commentary%2C%20we%20discuss,the%20number%20of%20speculative%20projects." data-category="writing" style="animation-delay:0.25s">
         <span class="card-tag">writing / research</span>
-        <h3>Research Commentary: FERC Order 2023: Will it Unplug the Bottleneck?</h3>
+        <h3><span class="hl">Research Commentary: FERC Order 2023: Will it Unplug the Bottleneck?</span></h3>
         <p>MIT Center for Energy and Environmental Policy Research</p>
         <div class="card-footer">
           <span class="card-year">December 2023</span>
@@ -324,7 +491,7 @@
 
       <a class="card" href="https://hdl.handle.net/1721.1/151807" data-category="writing" style="animation-delay:0.3s">
         <span class="card-tag">writing / research</span>
-        <h3>Benchmarking Residential Electricity Consumption: A Utility’s Machine Learning Approach to Smart Metering Data and the European Energy Crisis</h3>
+        <h3><span class="hl">Benchmarking Residential Electricity Consumption: A Utility’s Machine Learning Approach to Smart Metering Data and the European Energy Crisis</span></h3>
         <p>MIT</p>
         <div class="card-footer">
           <span class="card-year">June 2023</span>
@@ -334,7 +501,7 @@
 
       <a class="card" href="https://medium.com/@alexacanaan/stance-detection-and-topic-modeling-of-political-leaders-public-communication-on-climate-change-65971ce7b8e6" data-category="writing" style="animation-delay:0.25s">
         <span class="card-tag">writing / research</span>
-        <h3>Stance Detection and Topic Modeling of Political Leaders’ Public Communication on Climate Change</h3>
+        <h3><span class="hl">Stance Detection and Topic Modeling of Political Leaders’ Public Communication on Climate Change</span></h3>
         <p>Medium</p>
         <div class="card-footer">
           <span class="card-year">May 2023</span>
@@ -344,7 +511,7 @@
       
       <a class="card" href="https://computing.mit.edu/wp-content/uploads/2023/06/A-New-Way-Forward_-The-Internet-Data-Economy.pdf" data-category="writing" style="animation-delay:0.25s">
         <span class="card-tag">writing / research</span>
-        <h3>A New Way Forward: The Internet & Data Economy</h3>
+        <h3><span class="hl">A New Way Forward: The Internet & Data Economy</span></h3>
         <p>MIT's Social and Ethical Responsibilities of Computing - Envisioning the Future of Computing Prize Honorable Mention</p>
         <div class="card-footer">
           <span class="card-year">May 2023</span>
@@ -354,7 +521,7 @@
 
       <a class="card" href="https://migrantprotection.iom.int/en/resources/report/2018-return-and-reintegration-key-highlights" data-category="writing" style="animation-delay:0.3s">
         <span class="card-tag">writing / research</span>
-        <h3>2018 Return and Reintegration Key Highlights</h3>
+        <h3><span class="hl">2018 Return and Reintegration Key Highlights</span></h3>
         <p>The International Organization for Migration Assisted Voluntary Return and Reintegration Programme.</p>
         <div class="card-footer">
           <span class="card-year">September 2019</span>
@@ -367,21 +534,104 @@
     <footer>alexa canaan · washington, dc · 2026</footer>
 
     <script>
-      // filter
-      const btns = document.querySelectorAll('.filter-btn');
-      const cards = document.querySelectorAll('.card');
+      // ── piles ⇄ spread-out notes ──
+      // modes: 'pile' (stacked by category), 'all', or a single category name
+      const grid = document.getElementById('grid');
+      const btns = [...document.querySelectorAll('.filter-btn')];
+      const cards = [...grid.querySelectorAll('.card')];
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const MOVE_MS = 650, STAGGER_MS = 35;
 
-      btns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          btns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const filter = btn.dataset.filter;
-          cards.forEach(card => {
-            const show = filter === 'all' || card.dataset.category === filter;
-            card.classList.toggle('hidden', !show);
+      // newest first, read from each card's date ("Ongoing" counts as newest)
+      const MONTHS = ['january','february','march','april','may','june','july',
+                      'august','september','october','november','december'];
+      const when = card => {
+        const [month, year] = card.querySelector('.card-year').textContent.trim().toLowerCase().split(/\s+/);
+        const m = MONTHS.indexOf(month);
+        return m < 0 || !year ? Infinity : Number(year) * 12 + m;
+      };
+      cards.sort((a, b) => (when(b) - when(a)) || 0);
+      cards.forEach(card => grid.appendChild(card));
+
+      // a little mess for each pile, the newest note on top
+      cards.forEach((card, i) => {
+        card.style.setProperty('--pile-rot', ((i * 37) % 11 - 5) + 'deg');
+        card.style.setProperty('--pile-x', ((i * 53) % 13 - 6) + 'px');
+        card.style.setProperty('--pile-y', ((i * 29) % 9 - 4) + 'px');
+        card.style.setProperty('--z', cards.length - i);
+      });
+
+      // note counts under each pile
+      document.querySelectorAll('.pile-label').forEach(label => {
+        const n = cards.filter(c => c.dataset.category === label.dataset.pile).length;
+        label.querySelector('small').textContent = n + (n === 1 ? ' note' : ' notes');
+      });
+
+      let mode = 'pile';
+      let settleTimer;
+
+      function setMode(next) {
+        if (next === mode) return;
+
+        // FIRST: where each visible card is now
+        const first = new Map();
+        cards.forEach(c => { if (c.offsetParent) first.set(c, [c.offsetLeft, c.offsetTop]); });
+
+        // switch layouts
+        mode = next;
+        grid.classList.toggle('piled', mode === 'pile');
+        cards.forEach(c => {
+          const show = mode === 'pile' || mode === 'all' || c.dataset.category === mode;
+          c.classList.toggle('hidden', !show);
+        });
+        btns.forEach(b => b.classList.toggle('active', b.dataset.filter === mode));
+        if (reduceMotion) return;
+
+        // LAST + INVERT + PLAY: slide each card from its old spot to its new one
+        grid.classList.add('animating');
+        let i = 0;
+        cards.forEach(c => {
+          if (c.classList.contains('hidden')) return;
+          const delay = i++ * STAGGER_MS;
+          c.style.transitionDelay = delay + 'ms';
+          const from = first.get(c);
+          const frames = from
+            ? [{ transform: `translate(${from[0] - c.offsetLeft}px, ${from[1] - c.offsetTop}px)` }, { transform: 'none' }]
+            : [{ opacity: 0, transform: 'scale(0.92)' }, { opacity: 1, transform: 'none' }];
+          c.animate(frames, {
+            duration: from ? MOVE_MS : 400,
+            delay,
+            easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+            fill: 'backwards'
           });
         });
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          grid.classList.remove('animating');
+          cards.forEach(c => { c.style.transitionDelay = ''; });
+        }, MOVE_MS + i * STAGGER_MS + 50);
+      }
+
+      btns.forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.filter)));
+      document.querySelectorAll('.pile-label').forEach(label =>
+        label.addEventListener('click', () => setMode(label.dataset.pile)));
+
+      // while stacked, clicking a note spreads its pile instead of opening the link
+      grid.addEventListener('click', e => {
+        const card = e.target.closest('.card');
+        if (card && mode === 'pile') {
+          e.preventDefault();
+          setMode(card.dataset.category);
+        }
       });
+
+      // notes drop onto their piles when the page loads
+      if (!reduceMotion) {
+        cards.forEach((c, i) => c.animate(
+          [{ opacity: 0, transform: 'translateY(-40px) scale(1.04)' }, { opacity: 1, transform: 'none' }],
+          { duration: 450, delay: (cards.length - i) * 60, easing: 'cubic-bezier(0.3, 1.3, 0.5, 1)', fill: 'backwards' }
+        ));
+      }
     </script>
 
   </body>
