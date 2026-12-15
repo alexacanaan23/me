@@ -13,8 +13,8 @@
 
       :root {
         --font: Avenir, 'Avenir Next', Helvetica, Arial, sans-serif;
-        --grid-line: rgba(120, 180, 225, 0.45);
-        --grid-size: 22px;
+        --grid-line: rgba(0, 170, 255, 0.85);   /* neon blue */
+        --grid-size: 64px;
       }
 
       html { font-size: 16px; }
@@ -23,13 +23,13 @@
       nav a, .hl {
         background-image: linear-gradient(
           100deg,
-          rgba(255, 237, 0, 0) 0.5%,
-          rgba(255, 237, 0, 0.85) 2.5%,
-          rgba(255, 237, 0, 0.6) 8%,
-          rgba(255, 237, 0, 0.75) 50%,
-          rgba(255, 237, 0, 0.55) 92%,
-          rgba(255, 237, 0, 0.85) 97%,
-          rgba(255, 237, 0, 0) 99.5%
+          rgba(240, 255, 30, 0) 0.5%,
+          rgba(240, 255, 30, 0.85) 2.5%,
+          rgba(240, 255, 30, 0.6) 8%,
+          rgba(240, 255, 30, 0.75) 50%,
+          rgba(240, 255, 30, 0.55) 92%,
+          rgba(240, 255, 30, 0.85) 97%,
+          rgba(240, 255, 30, 0) 99.5%
         );
         background-repeat: no-repeat;
         background-size: 0% 78%;
@@ -51,17 +51,27 @@
         nav a, .hl { transition: none !important; }
       }
 
-      /* scratch pad: white paper with a light blue grid */
+      /* minimal paper: a sparse bright grid that fades out toward the edges */
       body {
         font-family: var(--font);
         font-weight: 300;
         min-height: 100vh;
-        background-color: #ffffff;
+        background-color: #fcfcfc;
+        color: #1a1a1a;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
         background-image:
           linear-gradient(var(--grid-line) 1px, transparent 1px),
           linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
         background-size: var(--grid-size) var(--grid-size);
-        color: #1a1a1a;
+        background-position: center top;
+        -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 20%, transparent 100%);
+                mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 20%, transparent 100%);
       }
 
       /* ── NAV ── */
