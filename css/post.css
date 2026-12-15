@@ -3,7 +3,7 @@
 body { color: #1a1a1a; }
 
 .post {
-  --accent: #7c2d92;               /* plum, same as the posts pile */
+  --accent: #f25c05;               /* orange, same as the posts pile */
   max-width: 680px;
   margin: 0 auto;
   padding: 9rem 1.6rem 5rem;
@@ -57,7 +57,7 @@ body { color: #1a1a1a; }
 .post-body ol { padding-left: 1.4em; }
 .post-body li + li { margin-top: 0.4em; }
 
-/* links get a thin plum underline that turns into a highlighter stroke on hover */
+/* links get a thin orange underline that turns into a highlighter stroke on hover */
 .post-body a {
   color: inherit;
   text-decoration: underline;
