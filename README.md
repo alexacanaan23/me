@@ -37,9 +37,9 @@ me/
 3. Commit and push. GitHub Pages builds it with Jekyll: the post goes live at
    `/me/posts/short-name/`, on the posts page, and in the "posts" pile on the portfolio.
 
-**Posts are switched off for now.** Until you flip the "posts switch" in
-`_config.yml` (three lines, marked ◀), visitors see no posts link, no posts pile,
-no posts page and no individual posts, even if files exist in `_posts/`.
+**Keeping a post private while you write:** put `published: false` in its front
+matter. Visitors won't see it anywhere until you change it to `true` and push.
+The whole posts section can be switched off with `show_posts` in `_config.yml`.
 
 Posts dated in the future are skipped (they appear on the first push after that date). Put images in `img/posts/`.
 
