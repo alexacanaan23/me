@@ -26,7 +26,7 @@
     const BLUE = '#2f6fd6';
     const PALETTE = ['#6a4bc4', '#d94a8c', '#e0703a', '#2f6fd6', '#e6b31e'];
     const SHAPES = ['square', 'triangle', 'diamond', 'ring', 'circle', 'triangle', 'square'];
-    const TYPE = "'Courier Prime', 'Courier New', monospace";
+    const TYPE = "'Special Elite', 'Courier Prime', 'Courier New', monospace";
     let W = 0, H = 0, parts = [], visible = false, frame = null;
 
     // the same "random" layout on every visit
