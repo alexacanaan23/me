@@ -85,7 +85,7 @@ Currently, I'm on the second module of the Design syllabus, design engineering, 
 
 I'm starting small, just turning my visual thinking into reality. First I'm starting with my own website, then I'll move towards prototyping other builds I've thought about generally in everyday life, and branching into designs for AI Trust & Safety builds I see all the time. 
 
-We are beginning to see much more work in AI Trust & Safety policy, but policy is just the begining of all the ways we can implement AI safely. I've seen in my own experience that when I can interact with a tool, I'm much more empowered to provide impactful mitigations to risks, mostly in the design of the UI and less so in the back-end engineering. Sometimes many of the risks I can imagine from a description of a tool have been designed away before I even engage. 
+We are beginning to see much more work in AI Trust & Safety policy, but policy is just the beginning of all the ways we can implement AI safely. I've seen in my own experience that when I can interact with a tool, I'm much more empowered to provide impactful mitigations to risks, mostly in the design of the UI and less so in the back-end engineering. Sometimes many of the risks I can imagine from a description of a tool have been designed away before I even engage. 
 
 I believe that creativity and interpersonal understanding in AI Trust & Safety will meaningfully move the needle towards more empowered users and user interactions. 
 
