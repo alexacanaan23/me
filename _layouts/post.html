@@ -55,6 +55,7 @@
 
     <footer>alexa canaan · washington, dc · {{ page.date | date: "%Y" }}</footer>
 
+    <script src="{{ '/js/paper-box.js' | relative_url }}" defer></script>
     {%- for src in page.scripts %}
     <script src="{{ src | relative_url }}" defer></script>
     {%- endfor %}

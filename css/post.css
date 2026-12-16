@@ -177,6 +177,147 @@ nav a, .hl {
   background: var(--pencil-line) no-repeat center / 120px 6px;
 }
 
+/* ── PAPER BOXES ── links to things that live elsewhere (like Claude artifacts):
+   a little paper box whose lid lifts on hover; clicking opens it, a sheet rises out,
+   then the link launches. Markup: a.paper-box > .pb-sheet + .pb-body + .pb-lid */
+.post-body .paper-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.4rem;
+  margin-top: 2.2em;
+  margin-bottom: 1em;
+  padding-top: 3rem;                       /* room for the sheet to rise into */
+}
+.post-body a.paper-box {
+  --tint: var(--accent);
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 4;
+  perspective: 900px;
+  color: var(--ink);
+  background: none;                        /* no link underline or wash on the box itself */
+  padding: 0;
+  outline: none;
+}
+.paper-box > span { position: absolute; display: block; }
+
+/* the box: paper with a pencil outline and a wash of color pooled in one corner */
+.pb-body {
+  inset: 16% 0 0 0;
+  z-index: 2;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 1.2rem 1.3rem 1.1rem;
+  background: var(--paper) var(--grain);
+  box-shadow: 0 16px 24px -18px rgba(60, 45, 20, 0.5);
+  transition: translate 0.3s, rotate 0.3s;
+}
+.pb-body::before {                         /* watercolor bloom */
+  content: "";
+  position: absolute;
+  top: 8%; right: 7%;
+  width: 52%; height: 50%;
+  background:
+    radial-gradient(ellipse 60% 55% at 45% 50%, color-mix(in srgb, var(--tint) 26%, transparent), transparent 72%),
+    radial-gradient(ellipse 40% 35% at 65% 40%, color-mix(in srgb, var(--tint) 18%, transparent), transparent 75%);
+  filter: blur(1.5px) url(#pencil);
+  border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%;
+  pointer-events: none;
+}
+.pb-body::after,
+.pb-lid::after,
+.pb-sheet::after {                         /* pencil outlines: a firm line and a faint second pass */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.2px solid var(--graphite);
+  border-radius: 3px 5px 2px 6px / 5px 2px 6px 3px;
+  outline: 1px solid rgba(55, 52, 48, 0.2);
+  outline-offset: -3px;
+  rotate: 0.25deg;
+  pointer-events: none;
+}
+.pb-kind {
+  position: relative;
+  font-family: var(--type-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--tint) 80%, var(--ink));
+}
+.pb-title {
+  position: relative;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  opacity: 0.75;
+}
+.pb-cta {
+  position: relative;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background-image: var(--wash);
+  background-repeat: no-repeat;
+  background-size: 0% 90%;
+  background-position: 0 70%;
+  transition: background-size 0.45s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+/* the lid: hinged along its top edge */
+.pb-lid {
+  left: -3%; right: -3%;
+  top: 4%;
+  height: 14%;
+  z-index: 3;
+  background:
+    linear-gradient(color-mix(in srgb, var(--tint) 14%, transparent), color-mix(in srgb, var(--tint) 6%, transparent)),
+    var(--paper) var(--grain);
+  box-shadow: 0 6px 10px -8px rgba(60, 45, 20, 0.5);
+  transform-origin: 50% 0;
+  transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.3s 0.3s;
+}
+
+/* the sheet inside, waiting to rise out */
+.pb-sheet {
+  left: 9%; right: 9%;
+  top: 20%;
+  height: 58%;
+  z-index: 1;
+  padding-top: 0.7rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-style: italic;
+  color: var(--ink);
+  background: #fffdf8 var(--grain);
+  transition: transform 0.6s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* hover: the lid lifts a little and the sheet peeks */
+.paper-box:hover .pb-lid,
+.paper-box:focus-visible .pb-lid { transform: rotateX(32deg) translateY(-3px); }
+.paper-box:hover .pb-sheet,
+.paper-box:focus-visible .pb-sheet { transform: translateY(-14%); }
+.paper-box:hover .pb-cta,
+.paper-box:focus-visible .pb-cta { background-size: 100% 90%; }
+.paper-box:focus-visible .pb-body { outline: 2px solid var(--tint); outline-offset: 4px; }
+
+/* open: the lid flips back and the sheet rises out */
+.paper-box.open .pb-lid { transform: rotateX(110deg) translateY(-4px); opacity: 0; }
+.paper-box.open .pb-sheet { transform: translateY(-68%); }
+
+@media (max-width: 640px) {
+  .post-body .paper-boxes { grid-template-columns: minmax(0, 1fr); gap: 3.6rem; }
+  .post-body a.paper-box { aspect-ratio: 5 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-lid, .pb-sheet, .pb-cta { transition: none; }
+}
+
 /* ── BACK + FOOTER ── */
 .post-back {
   display: inline-block;

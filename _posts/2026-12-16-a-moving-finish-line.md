@@ -53,4 +53,30 @@ I believe we are starting to map out step 1, but I really want to harp on steps 
 
 I take that to mean that all of us in AI Trust and Safety will need to work on both sets of skills in order to further the field. I’m sure I will think of more.
 
-I share some resources I’ve started compiling and with the help of Claude, have laid out into curriculums. Having mostly completed the first modules of each course, I’ve moved specifically into design engineering and want to start applying these concepts to AI trust and safety problems.
+I share some resources I’ve started compiling and, with the help of Claude, have laid out into course syllabi. 
+
+<!-- ── THE TWO SYLLABI: paper boxes that open, then launch the Claude artifact ── -->
+<div class="paper-boxes">
+  <a class="paper-box" href="https://claude.ai/artifact/LzsCew8PRKNLVEWAKSK4pX#db82f2fb-3d2d" style="--tint: #6a4bc4">
+    <span class="pb-sheet" aria-hidden="true">opening on claude.ai…</span>
+    <span class="pb-body">
+      <span class="pb-kind">Design</span>
+      <span class="pb-title">Personal Curriculum: Design + Creativity</span>
+      <span class="pb-cta">open the syllabus →</span>
+    </span>
+    <span class="pb-lid" aria-hidden="true"></span>
+  </a>
+  <a class="paper-box" href="https://claude.ai/artifact/A7dd3dGn6D84qHdcrAzYfV#7ca01df6-5f27" style="--tint: #d94a8c">
+    <span class="pb-sheet" aria-hidden="true">opening on claude.ai…</span>
+    <span class="pb-body">
+      <span class="pb-kind">Soft Skills</span>
+      <span class="pb-title">Personal Curriculum: Nonlinear Career, Business Soft Skills &amp; Entrepreneurship</span>
+      <span class="pb-cta">open the syllabus →</span>
+    </span>
+    <span class="pb-lid" aria-hidden="true"></span>
+  </a>
+</div>
+
+Having mostly completed the first modules of each course, I’ve moved specifically into design engineering and want to start applying these concepts to AI trust and safety problems.
+
+I'm starting small, first with my own website, moving towards prototypes, and branching into designs for AI builds I see all the time. 
