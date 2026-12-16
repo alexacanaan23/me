@@ -21,7 +21,7 @@ scripts: [/js/posts/race.js]
     <canvas role="img" aria-label="An illustration that plays as you scroll: one blue circle multiplies into many, the circles turn into different shapes and colors, they gather into a wave chasing a runner toward a finish line, the finish line slides away, and the wave crashes and disappears."></canvas>
   </div>
   <div class="race-step"><p>How do you solve a problem you’ve never solved?</p></div>
-  <div class="race-step"><p>And not only have you never solved, no one yet has solved it.</p></div>
+  <div class="race-step"><p>And not only have you never solved it, no one yet has solved it either.</p></div>
   <div class="race-step"><p>The problem is growing and multiplying so fast</p></div>
   <div class="race-step"><p>and changing every time it grows</p></div>
   <div class="race-step"><p>you are constantly running a race</p></div>
@@ -37,7 +37,7 @@ Luckily, they were able to get to a steady state where we still have COVID-19 to
 
 How do we get AITS to this place?
 
-We need to
+We need to...
 
 <!-- ── THE THREE STEPS: left, middle, right, joined by a line that draws as you scroll ── -->
 <div class="across">
