@@ -65,7 +65,7 @@ I share these curriculum below, and encourage you to duplicate and make your own
     <span class="pb-sheet" aria-hidden="true">opening on claude.ai…</span>
     <span class="pb-body">
       <span class="pb-kind">Design</span>
-      <span class="pb-title">Personal Curriculum: Design + Creativity</span>
+      <span class="pb-title">Curriculum: Design + Creativity</span>
       <span class="pb-cta">open the syllabus →</span>
     </span>
     <span class="pb-lid" aria-hidden="true"></span>
@@ -73,8 +73,8 @@ I share these curriculum below, and encourage you to duplicate and make your own
   <a class="paper-box" href="https://claude.ai/artifact/A7dd3dGn6D84qHdcrAzYfV#7ca01df6-5f27" style="--tint: #d94a8c">
     <span class="pb-sheet" aria-hidden="true">opening on claude.ai…</span>
     <span class="pb-body">
-      <span class="pb-kind">Soft Skills</span>
-      <span class="pb-title">Personal Curriculum: Nonlinear Career, Business Soft Skills &amp; Entrepreneurship</span>
+      <span class="pb-kind">Business Skills</span>
+      <span class="pb-title">Curriculum: Work that Matters, Communication &amp; Entrepreneurship</span>
       <span class="pb-cta">open the syllabus →</span>
     </span>
     <span class="pb-lid" aria-hidden="true"></span>
