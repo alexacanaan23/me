@@ -1,11 +1,12 @@
-/* posts: a sketchbook page — typewritten text, pencil lines, watercolor washes.
+/* posts: a sketchbook page — Avenir text, pencil lines, watercolor washes.
    Shared by every post and the posts page (nav + grid come from site.css). */
 
 :root {
   --paper: #fbf8f1;                               /* warm, slightly creamy paper */
-  --ink: #2b2925;                                 /* typewriter ribbon, not pure black */
+  --ink: #2b2925;                                 /* soft ink, not pure black */
   --graphite: rgba(55, 52, 48, 0.72);             /* pencil */
-  --type: 'Courier Prime', 'Courier New', Courier, monospace;
+  --type: var(--font);                            /* Avenir, like the rest of the site */
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
   --type-display: var(--font);                    /* titles: Avenir, like the rest of the site */
 
   /* a hand-drawn pencil line, repeated along underlines and rules */
@@ -24,7 +25,7 @@ body {
   background-color: var(--paper);
   background-image: var(--grain);
   font-family: var(--type);
-  font-weight: 400;
+  font-weight: 300;
 }
 body::before {
   opacity: 0.55;
@@ -76,7 +77,7 @@ nav a, .hl {
   background: var(--pencil-line) repeat-x left bottom / 120px 6px;
 }
 
-/* ── BODY ── typewritten */
+/* ── BODY ── */
 .post-body {
   font-size: 1rem;
   line-height: 1.85;
@@ -152,7 +153,7 @@ nav a, .hl {
 }
 
 .post-body code {
-  font-family: var(--type);
+  font-family: var(--mono);
   font-size: 0.92em;
   background: rgba(120, 100, 60, 0.08);
   padding: 0.1em 0.35em;

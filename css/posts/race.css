@@ -35,7 +35,7 @@ body { overflow-x: clip; }
 }
 .race-gap { min-height: 130vh; }
 
-/* each line is typed onto a scrap of paper, outlined in pencil and taped down */
+/* each line sits on a scrap of paper, outlined in pencil and taped down */
 .race-step p {
   position: relative;
   max-width: 26rem;
