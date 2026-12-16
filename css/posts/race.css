@@ -35,22 +35,30 @@ body { overflow-x: clip; }
 }
 .race-gap { min-height: 130vh; }
 
-/* each line sits on a small taped note, like the wordmark */
+/* each line is typed onto a scrap of paper, outlined in pencil and taped down */
 .race-step p {
   position: relative;
   max-width: 26rem;
   margin: 0;
-  padding: 1.1rem 1.4rem 1.2rem;
-  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
-  font-style: italic;
-  font-weight: 700;
-  line-height: 1.4;
+  padding: 1.2rem 1.5rem 1.3rem;
+  font-family: var(--type-display);
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.45;
   text-align: center;
-  background: #fff;
-  border: 1.5px solid #1a1a1a;
-  border-radius: 255px 12px 225px 10px / 12px 225px 10px 255px;
-  box-shadow: 2px 10px 18px -10px rgba(0,0,0,0.35);
+  color: var(--ink);
+  background: var(--paper) var(--grain);
+  box-shadow: 2px 10px 18px -12px rgba(60, 45, 20, 0.4);
   rotate: -1.2deg;
+}
+.race-step p::after {                  /* the pencil outline, roughened so it looks drawn */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.3px solid var(--graphite);
+  border-radius: 255px 12px 225px 10px / 12px 225px 10px 255px;
+  filter: url(#pencil);
+  pointer-events: none;
 }
 .race-step:nth-of-type(even) p { rotate: 1deg; }
 .race-step p::before {
@@ -84,9 +92,10 @@ body { overflow-x: clip; }
 }
 .across-line path {
   fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.5;
+  stroke: var(--graphite);          /* a pencil line */
+  stroke-width: 1.4;
   stroke-linecap: round;
+  filter: url(#pencil);
   stroke-dasharray: 3 7;            /* dotted until the script takes over */
 }
 .across ol {
@@ -106,7 +115,7 @@ body { overflow-x: clip; }
 .across-middle { margin: 0 auto;     align-items: center;     text-align: center; }
 .across-right  { margin-left: auto;  align-items: flex-end;   text-align: right; }
 
-/* the number: a handwritten digit on a little white disc that sits over the line */
+/* the number: a handwritten digit in a pencil circle that sits over the line */
 .across-n {
   position: relative;
   display: grid;
@@ -118,9 +127,16 @@ body { overflow-x: clip; }
   font-size: 2.1rem;
   line-height: 1;
   color: var(--accent);
-  background: #fff;
-  border: 1.5px solid #1a1a1a;
+  background: var(--paper);
   border-radius: 52% 48% 55% 45% / 47% 55% 45% 53%;
+}
+.across-n::after {                     /* a pencil circle around the number */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.3px solid var(--graphite);
+  border-radius: inherit;
+  filter: url(#pencil);
 }
 
 /* with the script running, each step slides in from its own side */

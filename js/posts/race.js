@@ -21,9 +21,12 @@
     const canvas = root.querySelector('canvas');
     const ctx = canvas.getContext('2d');
     const steps = [...root.querySelectorAll('.race-step')];
-    const INK = '#1a1a1a', BLUE = '#0066ff';
-    const PALETTE = ['#7c3aed', '#e0218a', '#f25c05', '#0066ff', '#ffc400'];
+    // a sketchbook palette: graphite pencil and watercolor pigments
+    const GRAPHITE = 'rgba(55, 52, 48, 0.78)', GRAPHITE_SOFT = 'rgba(55, 52, 48, 0.32)';
+    const BLUE = '#2f6fd6';
+    const PALETTE = ['#6a4bc4', '#d94a8c', '#e0703a', '#2f6fd6', '#e6b31e'];
     const SHAPES = ['square', 'triangle', 'diamond', 'ring', 'circle', 'triangle', 'square'];
+    const TYPE = "'Special Elite', 'Courier Prime', 'Courier New', monospace";
     let W = 0, H = 0, parts = [], visible = false, frame = null;
 
     // the same "random" layout on every visit
@@ -34,6 +37,42 @@
         t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
+    }
+    // a fixed wobble for pencil marks, so lines don't shimmer from frame to frame
+    const wobble = (a, b, c) => {
+      const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453;
+      return (v - Math.floor(v)) * 2 - 1;
+    };
+
+    // ── watercolor: each shape is a few uneven, see-through layers of pigment ──
+    function outline(kind) {
+      const pts = [];
+      const edge = (ax, ay, bx, by, n) => { for (let i = 0; i < n; i++) pts.push([ax + (bx - ax) * i / n, ay + (by - ay) * i / n]); };
+      if (kind === 'circle' || kind === 'ring') for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2; pts.push([Math.cos(a), Math.sin(a)]); }
+      else if (kind === 'square') { edge(-0.9, -0.9, 0.9, -0.9, 5); edge(0.9, -0.9, 0.9, 0.9, 5); edge(0.9, 0.9, -0.9, 0.9, 5); edge(-0.9, 0.9, -0.9, -0.9, 5); }
+      else if (kind === 'diamond') { edge(0, -1.2, 1, 0, 5); edge(1, 0, 0, 1.2, 5); edge(0, 1.2, -1, 0, 5); edge(-1, 0, 0, -1.2, 5); }
+      else { edge(0, -1.15, 1.05, 0.8, 6); edge(1.05, 0.8, -1.05, 0.8, 6); edge(-1.05, 0.8, 0, -1.15, 6); }
+      return pts;
+    }
+    function washLayers(kind, r) {
+      const base = outline(kind);
+      return [0, 1, 2].map(k => {
+        const grow = 0.9 + k * 0.09 + r() * 0.05, dx = (r() - 0.5) * 0.18, dy = (r() - 0.5) * 0.18;
+        return base.map(([x, y]) => { const j = 1 + (r() - 0.5) * 0.22; return [x * grow * j + dx, y * grow * j + dy]; });
+      });
+    }
+    function wash(layers, s, color, ring, alpha) {
+      ctx.fillStyle = ctx.strokeStyle = color;
+      layers.forEach((pts, k) => {
+        ctx.beginPath();
+        pts.forEach(([x, y], i) => i ? ctx.lineTo(x * s, y * s) : ctx.moveTo(x * s, y * s));
+        ctx.closePath();
+        if (ring) { ctx.globalAlpha = alpha * 0.32; ctx.lineWidth = s * 0.42; ctx.stroke(); return; }
+        ctx.globalAlpha = alpha * (k ? 0.2 : 0.3);
+        ctx.fill();
+        // pigment pools at the edge of the first layer as it dries
+        if (k === 0) { ctx.globalAlpha = alpha * 0.4; ctx.lineWidth = Math.max(0.8, s * 0.09); ctx.stroke(); }
+      });
     }
 
     function build() {
@@ -55,17 +94,19 @@
           wx = Math.pow(r(), 0.6);
           wy = Math.sqrt(r()) * Math.pow(Math.sin(wx * Math.PI / 2), 1.5) * 0.92;
         }
+        const kind = SHAPES[i % SHAPES.length];
         parts.push({
           // the first piece is the lone dot in the middle
           x: i === 0 ? 0.5 : 0.05 + r() * 0.9,
           y: i === 0 ? 0.24 : 0.1 + r() * 0.8,
           birth: i === 0 ? 0.55 : 1.45 + (i / n) * 0.95 + r() * 0.1,
           morph: 2.45 + r() * 0.85,
-          shape: SHAPES[i % SHAPES.length],
+          shape: kind,
           color: PALETTE[Math.floor(r() * PALETTE.length)],
-          size: i === 0 ? 11 : 4.5 + r() * 7.5,
+          size: i === 0 ? 12 : 5 + r() * 8,
           rot: r() * Math.PI * 2, spin: (r() - 0.5) * 2.4,
           ph: r() * Math.PI * 2,
+          dot: washLayers('circle', r), blot: washLayers(kind, r),
           wx, wy, curl
         });
       }
@@ -81,29 +122,35 @@
       return last + -c[last] / (c[last] - c[last - 1]);
     }
 
-    // ── drawing helpers ──
-    function shape(kind, s) {
-      ctx.beginPath();
-      if (kind === 'circle' || kind === 'ring') ctx.arc(0, 0, s, 0, Math.PI * 2);
-      else if (kind === 'square') ctx.roundRect(-s * 0.9, -s * 0.9, s * 1.8, s * 1.8, s * 0.25);
-      else if (kind === 'diamond') { ctx.moveTo(0, -s * 1.2); ctx.lineTo(s, 0); ctx.lineTo(0, s * 1.2); ctx.lineTo(-s, 0); ctx.closePath(); }
-      else { ctx.moveTo(0, -s * 1.15); ctx.lineTo(s * 1.05, s * 0.8); ctx.lineTo(-s * 1.05, s * 0.8); ctx.closePath(); }
-      if (kind === 'ring') { ctx.lineWidth = s * 0.45; ctx.stroke(); } else ctx.fill();
+    // ── pencil: every line is drawn twice, a firm pass and a faint one, each a little off ──
+    function pencil(pts, id, width = 1.6) {
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      [[GRAPHITE, width, 1.1], [GRAPHITE_SOFT, width * 0.7, 2.2]].forEach(([color, w, j], pass) => {
+        ctx.strokeStyle = color; ctx.lineWidth = w;
+        ctx.beginPath();
+        pts.forEach(([x, y], i) => {
+          const px = x + wobble(id, i, pass) * j, py = y + wobble(id, i, pass + 7) * j;
+          i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+        });
+        ctx.stroke();
+      });
     }
+    // a limb or line with a few points along it, so the pencil can wander
+    const along = (a, b, n = 3) => Array.from({ length: n + 1 }, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]);
 
     function runner(x, ground, h, phase, alpha) {
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.strokeStyle = INK; ctx.fillStyle = INK;
-      ctx.lineWidth = Math.max(2, h * 0.035); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const w = Math.max(1.6, h * 0.024);
       const bob = Math.abs(Math.sin(phase)) * h * 0.04;
       const hip = [x, ground - h * 0.48 - bob];
       const shoulder = [x + h * 0.1, ground - h * 0.83 - bob];
       const thigh = h * 0.27, shin = h * 0.26, upper = h * 0.2, fore = h * 0.18;
+      let id = 1;
       const limb = (from, a1, l1, a2, l2) => {
         const k = [from[0] + Math.sin(a1) * l1, from[1] + Math.cos(a1) * l1];
         const f = [k[0] + Math.sin(a2) * l2, k[1] + Math.cos(a2) * l2];
-        ctx.beginPath(); ctx.moveTo(...from); ctx.lineTo(...k); ctx.lineTo(...f); ctx.stroke();
+        pencil([...along(from, k, 2), ...along(k, f, 2).slice(1)], id++, w);
       };
       for (const side of [0, Math.PI]) {
         const s = Math.sin(phase + side);
@@ -112,8 +159,12 @@
         const a = -s * 0.85;                                       // arms swing opposite the legs
         limb(shoulder, a, upper, a + 1.5, fore);
       }
-      ctx.beginPath(); ctx.moveTo(...hip); ctx.lineTo(...shoulder); ctx.stroke();
-      ctx.beginPath(); ctx.arc(shoulder[0] + h * 0.05, shoulder[1] - h * 0.11, h * 0.085, 0, Math.PI * 2); ctx.fill();
+      pencil(along(hip, shoulder, 3), id++, w);
+      // the head: a loose pencil loop with a light wash of graphite
+      const hx = shoulder[0] + h * 0.05, hy = shoulder[1] - h * 0.11, hr = h * 0.085;
+      ctx.fillStyle = 'rgba(55, 52, 48, 0.14)';
+      ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill();
+      pencil(Array.from({ length: 15 }, (_, i) => { const a = i / 13 * Math.PI * 2 - 0.6; return [hx + Math.cos(a) * hr, hy + Math.sin(a) * hr]; }), 40, w);
       ctx.restore();
     }
 
@@ -121,17 +172,21 @@
       if (alpha <= 0 || x > W + 40) return;
       ctx.save();
       ctx.globalAlpha = alpha;
-      const sq = Math.max(7, h * 0.05), top = ground - h, cols = 2;
+      const sq = Math.max(8, h * 0.055), top = ground - h, cols = 2;
+      // shaded squares: quick diagonal hatching, like a pencil filling in a checkerboard
+      ctx.strokeStyle = GRAPHITE_SOFT; ctx.lineWidth = 1;
       for (let row = 0; row * sq < h; row++)
         for (let col = 0; col < cols; col++) {
-          ctx.fillStyle = (row + col) % 2 ? '#fff' : INK;
-          ctx.fillRect(x + col * sq, top + row * sq, sq, Math.min(sq, h - row * sq));
+          if ((row + col) % 2) continue;
+          const y0 = top + row * sq, x0 = x + col * sq, hh = Math.min(sq, h - row * sq);
+          ctx.beginPath();
+          for (let k = -sq; k < sq; k += 3) { ctx.moveTo(x0 + Math.max(0, k), y0 + Math.max(0, -k)); ctx.lineTo(x0 + Math.min(sq, k + hh), y0 + Math.min(hh, sq - k)); }
+          ctx.stroke();
         }
-      ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
-      ctx.strokeRect(x, top, sq * cols, h);
-      ctx.translate(x + sq, top - 14); ctx.rotate(-0.06);
-      ctx.fillStyle = INK; ctx.textAlign = 'center';
-      ctx.font = `600 ${Math.round(clamp(h * 0.12, 18, 28))}px Caveat, 'Bradley Hand', cursive`;
+      pencil([[x, ground], [x, top], [x + sq * cols, top], [x + sq * cols, ground]], 60, 1.4);
+      ctx.translate(x + sq, top - 14); ctx.rotate(-0.04);
+      ctx.fillStyle = 'rgba(43, 41, 37, 0.85)'; ctx.textAlign = 'center';
+      ctx.font = `${Math.round(clamp(h * 0.1, 15, 22))}px ${TYPE}`;
       ctx.fillText('finish', 0, 0);
       ctx.restore();
     }
@@ -153,10 +208,11 @@
       const runA = seg(T, 3.45, 3.75) * (1 - seg(T, 5.7, 5.95));
       const figH = clamp(H * 0.16, 70, 130);
 
-      // the track
+      // the track: a long pencil line
       if (runA > 0) {
-        ctx.save(); ctx.globalAlpha = runA * 0.35; ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(0, ground + 2); ctx.lineTo(W, ground + 2); ctx.stroke(); ctx.restore();
+        ctx.save(); ctx.globalAlpha = runA * 0.6;
+        pencil(Array.from({ length: Math.ceil(W / 90) + 1 }, (_, i) => [i * 90, ground + 2]), 80, 1.2);
+        ctx.restore();
       }
       finishLine(lerp(W * (narrow ? 0.66 : 0.5), W * 1.15, slide), ground, figH * 1.6, seg(T, 3.7, 4.2));
 
@@ -184,12 +240,12 @@
         }
         if (alpha <= 0) continue;
         ctx.save();
-        ctx.globalAlpha = alpha;
+        ctx.globalCompositeOperation = 'darken';       // overlapping washes deepen without going muddy
         ctx.translate(x, y);
         ctx.rotate(p.rot + T * p.spin + crash * p.spin * 3);
-        // the blue circle shrinks away as its new shape and color grow in
-        if (m < 1) { ctx.fillStyle = BLUE; ctx.globalAlpha = alpha * (1 - m); shape('circle', size * (1 - m * 0.5)); }
-        if (m > 0) { ctx.fillStyle = ctx.strokeStyle = p.color; ctx.globalAlpha = alpha * m; shape(p.shape, size * (0.5 + m * 0.5)); }
+        // the blue dot fades away as its new shape and color bloom in
+        if (m < 1) wash(p.dot, size * (1 - m * 0.5), BLUE, false, alpha * (1 - m));
+        if (m > 0) wash(p.blot, size * (0.5 + m * 0.5), p.color, p.shape === 'ring', alpha * m);
         ctx.restore();
       }
 

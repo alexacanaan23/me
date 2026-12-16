@@ -7,7 +7,7 @@
     <meta name="description" content="{{ page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 160 }}">
     <meta name="author" content="Alexa Canaan">
     <title>{{ page.title }} — alexa canaan</title>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/css/site.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/css/post.css' | relative_url }}">
     {%- comment %} a post can bring its own styles and scripts: list them in its front matter {% endcomment %}
@@ -17,6 +17,13 @@
   </head>
 
   <body>
+    <!-- sketchbook filters: "pencil" roughens a line's edges like graphite on paper -->
+    <svg class="sketch-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="3" result="grain"/>
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
 
     <nav>
       <a class="wordmark" href="{{ '/index.html' | relative_url }}">alexa canaan</a>

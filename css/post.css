@@ -1,9 +1,45 @@
-/* a single post: a readable column on the grid paper (nav + grid come from site.css) */
+/* posts: a sketchbook page — typewritten text, pencil lines, watercolor washes.
+   Shared by every post and the posts page (nav + grid come from site.css). */
 
-body { color: #1a1a1a; }
+:root {
+  --paper: #fbf8f1;                               /* warm, slightly creamy paper */
+  --ink: #2b2925;                                 /* typewriter ribbon, not pure black */
+  --graphite: rgba(55, 52, 48, 0.72);             /* pencil */
+  --type: 'Courier Prime', 'Courier New', Courier, monospace;
+  --type-display: 'Special Elite', 'Courier Prime', 'Courier New', monospace;
+
+  /* a hand-drawn pencil line, repeated along underlines and rules */
+  --pencil-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6'%3E%3Cpath d='M0 3.2 C 18 2.2, 34 4.1, 52 3 S 88 2.3, 120 3.3' fill='none' stroke='%23373430' stroke-opacity='0.6' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M2 3.8 C 22 3.1, 40 4.4, 60 3.4 S 96 3.1, 118 3.7' fill='none' stroke='%23373430' stroke-opacity='0.25' stroke-width='0.8'/%3E%3C/svg%3E");
+  /* a watercolor wash: a soft, uneven stroke of yellow with darker pooled edges */
+  --wash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cfilter id='w' x='-10%25' y='-30%25' width='120%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.11' numOctaves='3' seed='5' result='t'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='t' scale='16' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='1.1'/%3E%3C/filter%3E%3Cg filter='url(%23w)'%3E%3Crect x='10' y='12' width='280' height='38' rx='16' fill='%23f2cf3b' fill-opacity='0.42'/%3E%3Crect x='14' y='15' width='272' height='32' rx='14' fill='none' stroke='%23e0b21c' stroke-opacity='0.35' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");
+  /* paper grain */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.sketch-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ── PAPER ── the grid fades out high up, so the page belongs to the writing */
+body {
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: var(--grain);
+  font-family: var(--type);
+  font-weight: 400;
+}
+body::before {
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(ellipse 70% 26% at 50% 0%, #000 0%, transparent 100%);
+          mask-image: radial-gradient(ellipse 70% 26% at 50% 0%, #000 0%, transparent 100%);
+}
+
+/* the highlighter becomes a watercolor wash on these pages */
+nav a, .hl {
+  background-image: var(--wash);
+  border-radius: 0;
+}
 
 .post {
-  --accent: #f25c05;               /* orange, same as the posts pile */
+  --accent: #c8572a;               /* burnt orange: the posts color as a watercolor ink */
   max-width: 680px;
   margin: 0 auto;
   padding: 9rem 1.6rem 5rem;
@@ -11,75 +47,85 @@ body { color: #1a1a1a; }
 
 /* ── HEADER ── */
 .post-meta {
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-family: var(--type);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
-  opacity: 0.8;
-  margin-bottom: 1rem;
+  margin-bottom: 1.1rem;
 }
 .post h1 {
-  font-style: italic;
-  font-weight: 700;
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.15;
+  font-family: var(--type-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   margin-bottom: 1.2rem;
 }
 .post-dek {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
+  font-style: italic;
   line-height: 1.7;
-  opacity: 0.65;
+  opacity: 0.7;
   margin-bottom: 0;
 }
 .post header {
   padding-bottom: 2.2rem;
   margin-bottom: 2.6rem;
-  border-bottom: 1px solid rgba(0,0,0,0.08);
+  background: var(--pencil-line) repeat-x left bottom / 120px 6px;
 }
 
-/* ── BODY ── */
+/* ── BODY ── typewritten */
 .post-body {
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.85;
 }
 .post-body > * + * { margin-top: 1.3em; }
 .post-body h2,
 .post-body h3 {
-  font-style: italic;
-  font-weight: 700;
+  font-family: var(--type-display);
+  font-weight: 400;
   line-height: 1.3;
   margin-top: 2.4em;
 }
-.post-body h2 { font-size: 1.5rem; }
+.post-body h2 { font-size: 1.45rem; }
 .post-body h3 { font-size: 1.15rem; }
 .post-body strong { font-weight: 700; }
 .post-body ul,
-.post-body ol { padding-left: 1.4em; }
+.post-body ol { padding-left: 1.6em; }
 .post-body li + li { margin-top: 0.4em; }
 
-/* links get a thin orange underline that turns into a highlighter stroke on hover */
+/* links: a pencil underline; a watercolor wash sweeps in on hover */
 .post-body a {
   color: inherit;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  text-underline-offset: 0.2em;
-  background-image: linear-gradient(rgba(240, 255, 30, 0.75), rgba(240, 255, 30, 0.75));
-  background-repeat: no-repeat;
-  background-size: 0% 78%;
-  background-position: 0 85%;
-  transition: background-size 0.4s cubic-bezier(0.3, 0.7, 0.4, 1);
+  text-decoration: none;
+  background-image: var(--wash), var(--pencil-line);
+  background-repeat: no-repeat, repeat-x;
+  background-size: 0% 90%, 120px 6px;
+  background-position: 0 70%, 0 100%;
+  padding-bottom: 0.1em;
+  transition: background-size 0.5s cubic-bezier(0.3, 0.7, 0.4, 1);
 }
 .post-body a:hover,
-.post-body a:focus-visible { background-size: 100% 78%; }
+.post-body a:focus-visible { background-size: 100% 90%, 120px 6px; }
 
+/* quotes hang off a pencil stroke */
 .post-body blockquote {
-  border-left: 2px solid var(--accent);
-  padding: 0.2em 0 0.2em 1.2em;
+  position: relative;
+  padding: 0.2em 0 0.2em 1.4em;
   font-style: italic;
-  opacity: 0.8;
+  opacity: 0.85;
+}
+.post-body blockquote::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.2em; bottom: 0.2em;
+  width: 1.6px;
+  background: var(--graphite);
+  filter: url(#pencil);
 }
 
-/* screenshots, prototypes, embeds */
+/* screenshots and prototypes: pinned to the page like photos, with a pencil frame */
 .post-body img,
 .post-body video,
 .post-body iframe {
@@ -88,31 +134,32 @@ body { color: #1a1a1a; }
   height: auto;
   margin-left: auto;
   margin-right: auto;
-  border: 1.5px solid #1a1a1a;
-  border-radius: 3px;
+  border: 1px solid var(--graphite);
+  border-radius: 2px;
   background: #fff;
-  box-shadow: 0 10px 18px -10px rgba(0,0,0,0.3);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 12px 20px -14px rgba(60,45,20,0.35);
 }
 .post-body iframe { width: 100%; aspect-ratio: 16 / 10; }
 .post-body figure { margin-top: 2em; margin-bottom: 2em; }
 .post-body figcaption {
   margin-top: 0.7em;
   font-size: 0.78rem;
+  font-style: italic;
   text-align: center;
-  opacity: 0.55;
+  opacity: 0.6;
 }
 
 .post-body code {
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-size: 0.86em;
-  background: rgba(0,0,0,0.05);
+  font-family: var(--type);
+  font-size: 0.92em;
+  background: rgba(120, 100, 60, 0.08);
   padding: 0.1em 0.35em;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 .post-body pre {
-  background: #fff;
-  border: 1px solid rgba(0,0,0,0.12);
-  border-radius: 4px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid var(--graphite);
+  border-radius: 2px;
   padding: 1em 1.2em;
   overflow-x: auto;
   line-height: 1.55;
@@ -120,19 +167,19 @@ body { color: #1a1a1a; }
 .post-body pre code { background: none; padding: 0; }
 
 .post-body hr {
-  width: 32px;
   border: none;
-  height: 1px;
-  background: rgba(0,0,0,0.2);
-  margin: 2.6em 0;
+  height: 6px;
+  width: 120px;
+  margin: 2.6em auto;
+  background: var(--pencil-line) no-repeat center / 120px 6px;
 }
 
 /* ── BACK + FOOTER ── */
 .post-back {
   display: inline-block;
   margin-top: 4rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
   color: var(--accent);
   text-decoration: none;
 }
@@ -140,14 +187,16 @@ body { color: #1a1a1a; }
 .post-back:focus-visible .hl { background-size: 100% 78%; }
 
 footer {
-  border-top: 1px solid rgba(0,0,0,0.07);
-  padding: 1.4rem 2.8rem;
-  font-size: 0.65rem;
-  opacity: 0.35;
+  padding: 1.6rem 2.8rem 1.4rem;
+  font-family: var(--type);
+  font-size: 0.68rem;
+  opacity: 0.45;
   letter-spacing: 0.06em;
+  background: var(--pencil-line) repeat-x left top / 120px 6px;
 }
 
-@media (max-width: 760px) {
+/* mid-size screens; small phones are handled in site.css */
+@media (min-width: 521px) and (max-width: 760px) {
   nav { padding: 1.2rem 1.2rem; }
   nav .links a { margin-left: 1rem; }
 }
