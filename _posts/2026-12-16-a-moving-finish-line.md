@@ -29,13 +29,13 @@ scripts: [/js/posts/race.js]
   <div class="race-step race-gap" aria-hidden="true"></div>
 </div>
 
-Working in AI Trust and Safety, this has been my (and many many others’) reality for the past several years.
+Working in AI Trust & Safety (AITS), this has been my (and many many others’) reality for the past several years.
 
 Now, we are not alone. COVID-19 itself sparked a wide shifting period of change folks in the healthcare industry, emergency response, public service, just to name a few.
 
 Luckily, they were able to get to a steady state where we still have COVID-19 today, but we’ve mapped and significantly reduced the risk, and can track and make predictions about COVID-19 in the future.
 
-How do we get AI Trust and Safety to this place?
+How do we get AITS to this place?
 
 We need to
 
@@ -51,7 +51,7 @@ We need to
 
 I believe we are starting to map out step 1, but I really want to harp on steps 2 and 3. Figuring out how is the most difficult part, but mastering those softer business skills around negotiation, influence, and communication will always be powerful as well.
 
-I take that to mean that all of us in AI Trust and Safety will need to work on both sets of skills in order to further the field. I’m sure I will think of more as I discover more.
+I take that to mean that all of us in AITS will need to work on both sets of skills in order to further the field. I’m sure I will think of more as I discover more.
 
 Over the past year, these thoughts have subconsciously been in my mind, and I started jotting down and screenshotting books, articles, and activities related to these topics. For my 2027 resolutions, I decided to commit to working through these, and naturally many of the resources I collected fit into the design and business soft skills spaces. 
 
@@ -81,11 +81,11 @@ I share these curriculum below, and encourage you to duplicate and make your own
   </a>
 </div>
 
-Currently, I'm on the second module of the Design syllabus, design engineering, and want to start applying these concepts to AI Trust & Safety problems.
+Currently, I'm on the second module of the Design syllabus, design engineering, and want to start applying these concepts to AITS problems.
 
-I'm starting small, just turning my visual thinking into reality. First I'm starting with my own website, then I'll move towards prototyping other builds I've thought about generally in everyday life, and branching into designs for AI Trust & Safety builds I see all the time. 
+I'm starting small, just turning my visual thinking into reality. First I'm starting with my own website, then I'll move towards prototyping other builds I've thought about generally in everyday life, and branching into designs for AI builds I see all the time. 
 
-We are beginning to see much more work in AI Trust & Safety policy, but policy is just the beginning of all the ways we can implement AI safely. I've seen in my own experience that when I can interact with a tool, I'm much more empowered to provide impactful mitigations to risks, mostly in the design of the UI and less so in the back-end engineering. Sometimes many of the risks I can imagine from a description of a tool have been designed away before I even engage. 
+We are beginning to see much more work in AITS policy, but policy is just the beginning of all the ways we can implement AI safely. I've seen in my own experience that when I can interact with a tool, I'm much more empowered to provide impactful mitigations to risks, mostly in the design of the UI and less so in the back-end engineering. Sometimes many of the risks I can imagine from a description of a tool have been designed away before I even engage. 
 
-I believe that creativity and interpersonal understanding in AI Trust & Safety will meaningfully move the needle towards more empowered users and user interactions. 
+I believe that creativity and interpersonal understanding in AITS will meaningfully move the needle towards more empowered users and user interactions. 
 
