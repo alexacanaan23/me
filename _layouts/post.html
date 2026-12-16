@@ -10,6 +10,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/css/site.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/css/post.css' | relative_url }}">
+    {%- comment %} a post can bring its own styles and scripts: list them in its front matter {% endcomment %}
+    {%- for href in page.styles %}
+    <link rel="stylesheet" href="{{ href | relative_url }}">
+    {%- endfor %}
   </head>
 
   <body>
@@ -44,5 +48,8 @@
 
     <footer>alexa canaan · washington, dc · {{ page.date | date: "%Y" }}</footer>
 
+    {%- for src in page.scripts %}
+    <script src="{{ src | relative_url }}" defer></script>
+    {%- endfor %}
   </body>
 </html>

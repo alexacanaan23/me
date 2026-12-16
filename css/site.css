@@ -120,3 +120,11 @@ nav .links a {
 }
 nav .links a:hover { opacity: 1; }
 nav .links a.active { opacity: 1; }
+
+/* small phones: keep the wordmark and all four links on one row */
+@media (max-width: 520px) {
+  nav { padding: 1.1rem 1rem; }
+  nav .wordmark { font-size: 1.3rem; white-space: nowrap; }
+  nav .links { white-space: nowrap; }
+  nav .links a { margin-left: 0.7rem; font-size: 0.66rem; letter-spacing: 0.04em; }
+}

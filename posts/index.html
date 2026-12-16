@@ -177,10 +177,15 @@ title: posts
           {%- if post.description %}
           <p class="post-dek">{{ post.description }}</p>
           {%- endif %}
+          {%- if post.interactive %}
+          {%- comment %} illustrated posts need their own page to run, so the list links out {% endcomment %}
+          <a class="entry-link" href="{{ post.url | relative_url }}"><span class="hl">read the illustrated post →</span></a>
+          {%- else %}
           <div class="post-body">
             {{ post.content }}
           </div>
           <a class="entry-link" href="{{ post.url | relative_url }}"><span class="hl">open this post on its own page →</span></a>
+          {%- endif %}
         </article>
         {%- else %}
         <p class="empty">the first post is coming soon.</p>
