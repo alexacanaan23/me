@@ -26,7 +26,7 @@
     const BLUE = '#2f6fd6';
     const PALETTE = ['#6a4bc4', '#d94a8c', '#e0703a', '#2f6fd6', '#e6b31e'];
     const SHAPES = ['square', 'triangle', 'diamond', 'ring', 'circle', 'triangle', 'square'];
-    const TYPE = "'Special Elite', 'Courier Prime', 'Courier New', monospace";
+    const TYPE = "Avenir, 'Avenir Next', Helvetica, Arial, sans-serif";
     let W = 0, H = 0, parts = [], visible = false, frame = null;
 
     // the same "random" layout on every visit
@@ -186,7 +186,7 @@
       pencil([[x, ground], [x, top], [x + sq * cols, top], [x + sq * cols, ground]], 60, 1.4);
       ctx.translate(x + sq, top - 14); ctx.rotate(-0.04);
       ctx.fillStyle = 'rgba(43, 41, 37, 0.85)'; ctx.textAlign = 'center';
-      ctx.font = `${Math.round(clamp(h * 0.1, 15, 22))}px ${TYPE}`;
+      ctx.font = `italic 700 ${Math.round(clamp(h * 0.1, 15, 22))}px ${TYPE}`;
       ctx.fillText('finish', 0, 0);
       ctx.restore();
     }
