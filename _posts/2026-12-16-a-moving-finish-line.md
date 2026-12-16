@@ -5,7 +5,7 @@
 # (Lines starting with # up here are notes for you; they never show on the site.)
 
 published: false
-title: a race with a moving finish line   # placeholder: change to your title
+title: We Need Smart Design in AI Trust & Safety
 kind: thoughts                            # thoughts / prototyping / design notes
 description: how do you solve a problem no one has solved yet, while it keeps changing?
 
